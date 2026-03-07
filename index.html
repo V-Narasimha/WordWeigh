@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordWeigh</title>
+</head>
+
+<body>
+    <style>
+        body {
+            background-color: #e6e6e6;
+            font-family: Arial;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+
+        #textbox {
+            width: 300px;
+            height: 100px;
+        }
+
+        p {
+            color: black;
+            font-size: medium
+        }
+
+        .colour {
+            color: red;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background-color: white;
+            padding: 20px;
+            width: fit-content;
+            border-radius: 30px;
+            margin: 50px;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+
+        }
+
+        h1 {
+            text-align: center;
+            color: rgb(55, 2, 55);
+
+        }
+    </style>
+    <div class="container">
+        <h1>WordWeigh</h1>
+        <textarea id="textbox" maxlength="200" placeholder="Enter the text"></textarea>
+        <p class="p"></p>
+        <p class="Words"></p>
+    </div>
+</body>
+
+</html>
+<script>
+    var text = document.getElementById("textbox")
+    var p = document.querySelector(".p")
+    var wp = document.querySelector(".Words")
+    var maxlength = 200
+    text.addEventListener("input", function () {
+        var textlength = text.value.length
+        var Word = 1
+        p.textContent = textlength + "/" + maxlength + " Characters"
+        if (textlength > 150) {
+            p.textContent = textlength + "/" + maxlength + " Characters"
+            p.classList.add("colour")
+        }
+        if (textlength == 200)
+            p.innerHTML = textlength + "/" + maxlength + "  Characters" + "<br> Maxlength Reached"
+        for (var i = 0; i < textlength; i++) {
+            if (text.value[i] === ' ' && text.value[i - 1] !== ' ') {
+                Word++
+                wp.textContent = "No of Words: " + Word
+
+            }
+        }
+
+    })
+
+</script>
